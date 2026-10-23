@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think you're funnier? · Funnier</title><meta name="description" content="A friend took on a moment in Funnier and got a score from its brutally honest AI comedy coach. Your turn.">
+<meta property="og:title" content="Think you're funnier?"><meta property="og:description" content="A friend got a score from Funnier's brutally honest AI comedy coach. Beat it.">
+<meta property="og:image" content="https://superdevvik7.github.io/funnier-site/favicon.png"><meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<style>.score{font-family:Georgia,"Times New Roman",serif;font-size:64px;line-height:1;color:var(--ink);margin:0}.score small{font-size:28px;color:var(--muted)}.hint{font-size:15px;margin-top:20px}[hidden]{display:none}</style></head><body><main>
+<header><a href="./"><img src="icon.svg" alt=""><span>funnier<span style="color:#54724C">.</span></span></a></header>
+
+<section id="challenge" hidden>
+<h1>Think you're funnier?</h1>
+<p class="lede">A friend wrote a punchline for a moment in Funnier, and its brutally honest AI comedy coach scored it:</p>
+<div class="card"><p class="score"><span id="score"></span><small>/10</small></p></div>
+<p>Same conversation, your reply. Beat their score, then send it back.</p>
+<div class="links"><a class="button" id="open" href="#">Take the challenge in Funnier</a><a class="button soft" href="https://apps.apple.com/app/id6820866013">Get Funnier for iPhone</a></div>
+<p class="hint">Already have Funnier? The first button opens the moment in the app. If it doesn't, install Funnier and tap this link again.</p>
+</section>
+
+<section id="lost" hidden>
+<h1>This challenge got lost in the chat.</h1>
+<p class="lede">The link is incomplete or was cut off. Ask your friend for a fresh one, or find your own funny in the meantime.</p>
+<div class="links"><a class="button" href="./">About Funnier</a><a class="button soft" href="https://apps.apple.com/app/id6820866013">Get Funnier for iPhone</a></div>
+</section>
+
+<noscript><p class="lede">Open this link on your iPhone with Funnier installed to take the challenge.</p></noscript>
+<footer><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></footer></main>
+<script>
+// Links come from the app as challenge.html?m=<moment id>&s=<score>; see
+// src/core/challenge.ts in SuperDevvik7/wit-ios. The app re-validates both.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var m = q.get("m") || "", s = q.get("s") || "";
+  var ok = /^[A-Za-z0-9_-]{1,64}$/.test(m) && /^\d{1,2}(\.\d)?$/.test(s) && Number(s) <= 10;
+  if (!ok) { document.getElementById("lost").hidden = false; return; }
+  document.getElementById("score").textContent = s;
+  document.getElementById("open").href =
+    "wit://challenge?m=" + encodeURIComponent(m) + "&s=" + encodeURIComponent(s);
+  document.getElementById("challenge").hidden = false;
+})();
+</script></body></html>
